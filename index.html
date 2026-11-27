@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex F1 | Official Leaderboard & Paddock Facts</title>
+  <meta name="description" content="Explore current Formula 1 driver standings with points, age, nationality, and entertaining high-octane F1 facts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative track elements -->
+  <div class="bg-circuit-lines" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="racing-stripes" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <div class="brand-text">
+          <span class="brand-f1">APEX <span class="highlight">F1</span></span>
+          <span class="brand-sub">STATISTICS & PADDOCK HUB</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#podium" class="nav-link">Podium</a>
+        <a href="#standings" class="nav-link">Driver Standings</a>
+        <a href="#constructors" class="nav-link">Constructors</a>
+        <a href="#calendar" class="nav-link">2026 Calendar</a>
+        <a href="#fast-facts" class="nav-link">Entertaining Facts</a>
+        <a href="#trivia-quiz" class="nav-link">Pitstop Quiz</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://www.formula1.com/en/results.html/drivers.html" target="_blank" rel="noopener noreferrer" class="btn-f1-official" title="Open Official Formula 1 Results on formula1.com">
+          <span>Official formula1.com</span> ↗
+        </a>
+        <button id="sound-toggle-btn" class="btn-icon" title="Toggle F1 Audio FX" aria-label="Toggle F1 Sound Effects">
+          <span class="icon-speaker">🔊</span>
+          <span class="sound-label">FX On</span>
+        </button>
+        <button id="quick-rev-btn" class="btn-rev" title="Rev Engine Sound">
+          🏎️ Rev Engine
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="live-pill">
+          <span class="pulse-dot"></span>
+          <span>OFFICIAL CHAMPIONSHIP STANDINGS</span>
+        </div>
+        <h1 class="hero-title">
+          THE APEX OF <span class="text-gradient">MOTORSPORT</span>
+        </h1>
+        <p class="hero-subtitle">
+          Track the world's fastest drivers battling for glory. Real-time points, age telemetry, nationality profiles, and wild facts from the Formula 1 circus.
+        </p>
+
+        <!-- Quick Stats Telemetry Row -->
+        <div class="telemetry-bar">
+          <div class="telemetry-card">
+            <span class="tel-label">MAX SPEED RECORD</span>
+            <span class="tel-val">378 <span class="tel-unit">KM/H</span></span>
+            <span class="tel-sub">Valtteri Bottas (Baku)</span>
+          </div>
+          <div class="telemetry-card">
+            <span class="tel-label">FASTEST PIT STOP</span>
+            <span class="tel-val">1.80 <span class="tel-unit">SEC</span></span>
+            <span class="tel-sub">McLaren (Qatar GP)</span>
+          </div>
+          <div class="telemetry-card">
+            <span class="tel-label">MAX BRAKING FORCE</span>
+            <span class="tel-val">6.0 <span class="tel-unit">G</span></span>
+            <span class="tel-sub">Monza Turn 1 Chicane</span>
+          </div>
+          <div class="telemetry-card">
+            <span class="tel-label">WEIGHT LOSS / RACE</span>
+            <span class="tel-val">3 - 4 <span class="tel-unit">KG</span></span>
+            <span class="tel-sub">Due to cockpit heat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top 3 Podium Showcase Section -->
+    <section id="podium" class="podium-section">
+      <div class="section-header">
+        <span class="section-tag">CHAMPIONSHIP APEX</span>
+        <h2>Current Podium Leaders</h2>
+        <p>The top 3 titans contending at the pinnacle of the leaderboard</p>
+      </div>
+
+      <div class="podium-grid" id="podium-container">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Standings Section (Tabs for Drivers & Constructors) -->
+    <section id="standings" class="standings-section">
+      <div class="section-header">
+        <span class="section-tag">LEADERBOARD TELEMETRY</span>
+        <h2>World Championship Standings</h2>
+        <p>Official points, nationality profiles, and driver ages collected from <a href="https://www.formula1.com/en/results.html/drivers.html" target="_blank" rel="noopener noreferrer" style="color:var(--f1-red); font-weight:700;">formula1.com</a></p>
+      </div>
+
+      <!-- Official Formula1.com Data Provenance & Sync Collector Banner -->
+      <div class="f1-provenance-box">
+        <div class="provenance-info">
+          <div class="provenance-title-row">
+            <span class="f1-logo-badge">F1®</span>
+            <span class="provenance-title">Official Formula 1® Data Provenance</span>
+            <span class="provenance-status-tag" id="sync-status-badge">Official formula1.com Archive</span>
+          </div>
+          <p class="provenance-desc">
+            All driver classifications, championship points, race victories, nationalities, and team constructors are sourced and aligned directly with the official records at <a href="https://www.formula1.com/en/results.html/drivers.html" target="_blank" rel="noopener noreferrer" class="link-f1">formula1.com/en/results.html ↗</a>.
+          </p>
+          <div class="provenance-timestamp" id="sync-timestamp">
+            Status: Synchronized with 2024 FIA World Championship Official Final Standings
+          </div>
+        </div>
+        <div class="provenance-actions">
+          <button id="sync-f1-btn" class="btn-sync" title="Collect latest live standings from Formula 1 live feed">
+            <span class="sync-icon">🔄</span> Sync Live F1 Data
+          </button>
+          <a href="https://www.formula1.com/en/results.html/drivers.html" target="_blank" rel="noopener noreferrer" class="btn-f1-verify">
+            <span>Verify on Formula1.com</span> ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="standings-tabs">
+        <button class="tab-btn active" data-tab="drivers">
+          🏎️ Drivers Championship (<span id="driver-count">0</span>)
+        </button>
+        <button class="tab-btn" data-tab="constructors">
+          🏁 Constructors Championship (10)
+        </button>
+      </div>
+
+      <!-- Controls: Search, Filter, Sort -->
+      <div class="table-controls" id="drivers-controls">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search driver name, nationality, or team..." autocomplete="off">
+          <button id="clear-search" class="clear-btn" title="Clear search" style="display: none;">✕</button>
+        </div>
+
+        <div class="filter-group">
+          <label for="team-filter">Team:</label>
+          <select id="team-filter" class="custom-select">
+            <option value="all">All Teams</option>
+            <!-- Injected via JS -->
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select" class="custom-select">
+            <option value="points-desc">Points (Highest First)</option>
+            <option value="points-asc">Points (Lowest First)</option>
+            <option value="age-asc">Age (Youngest First)</option>
+            <option value="age-desc">Age (Oldest First)</option>
+            <option value="name-asc">Name (A - Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Drivers Table Container -->
+      <div class="table-card" id="drivers-table-wrapper">
+        <div class="table-responsive">
+          <table class="f1-table" id="drivers-table">
+            <thead>
+              <tr>
+                <th class="th-pos">POS</th>
+                <th class="th-driver">DRIVER</th>
+                <th class="th-nat">NATIONALITY</th>
+                <th class="th-age">AGE</th>
+                <th class="th-team">TEAM</th>
+                <th class="th-pts">POINTS</th>
+                <th class="th-gap">VS LEADER</th>
+                <th class="th-info">INFO</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <!-- Driver rows injected via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="no-results-message" class="no-results" style="display: none;">
+          <p>🏁 No drivers found matching your search. Try clearing filters!</p>
+        </div>
+      </div>
+
+      <!-- Constructors Standings Container (Initially Hidden) -->
+      <div class="constructors-card" id="constructors-wrapper" style="display: none;">
+        <div class="constructors-grid" id="constructors-grid">
+          <!-- Constructors injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026 Season Calendar Section -->
+    <section id="calendar" class="calendar-section">
+      <div class="section-header">
+        <span class="section-tag">NEXT ERA • 2026 WORLD CHAMPIONSHIP</span>
+        <h2>2026 Formula 1 Season Calendar</h2>
+        <p>Complete 24-race championship schedule collected and verified from <a href="https://www.formula1.com/en/racing/2026.html" target="_blank" rel="noopener noreferrer" style="color:var(--f1-red); font-weight:700;">formula1.com</a>. Featuring new engine regulations and Madrid Grand Prix debut!</p>
+      </div>
+
+      <!-- Calendar Controls: Filter & Search -->
+      <div class="calendar-controls">
+        <div class="calendar-filters" id="calendar-region-filters">
+          <button class="cal-filter-btn active" data-filter="all">All Races (24)</button>
+          <button class="cal-filter-btn" data-filter="Europe">Europe (9)</button>
+          <button class="cal-filter-btn" data-filter="Americas">Americas (6)</button>
+          <button class="cal-filter-btn" data-filter="Asia">Asia (5)</button>
+          <button class="cal-filter-btn" data-filter="Middle East">Middle East (3)</button>
+          <button class="cal-filter-btn" data-filter="Australia">Australia (1)</button>
+          <button class="cal-filter-btn" data-filter="sprint">⚡ F1 Sprint (6)</button>
+        </div>
+        <div class="calendar-search-wrap">
+          <span class="cal-search-icon">🔍</span>
+          <input type="text" id="calendar-search-input" placeholder="Search Grand Prix, city, or circuit..." autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Calendar Grid Container -->
+      <div class="calendar-grid" id="calendar-grid">
+        <!-- Race cards rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Entertaining Facts & Trivia Section -->
+    <section id="fast-facts" class="facts-section">
+      <div class="section-header">
+        <span class="section-tag">THE PADDOCK ARCHIVE</span>
+        <h2>Crazy F1 Facts & Mind-Bending Trivia</h2>
+        <p>Prepare to have your mind blown by the extreme physics, wild costs, and superhuman feats of Formula 1</p>
+      </div>
+
+      <!-- Interactive Pit-Stop Random Fact Generator -->
+      <div class="fact-generator-box">
+        <div class="generator-header">
+          <div class="generator-badge">⚡ INSTANT FACT GENERATOR</div>
+          <h3>Paddock Fact Roulette</h3>
+          <p>Hit the throttle below to extract an entertaining classified F1 fact!</p>
+        </div>
+
+        <div class="fact-display-card" id="current-random-fact-card">
+          <div class="fact-category-tag" id="fact-category">🏎️ EXTREME DOWNFORCE</div>
+          <p class="fact-main-text" id="fact-text">
+            At speeds over 150 km/h (93 mph), an F1 car produces more downforce than its own weight. This means it could theoretically drive completely upside down on the ceiling of a tunnel without falling!
+          </p>
+          <div class="fact-meta" id="fact-extra">
+            <span>💡 Science & Aerodynamics</span>
+            <span class="fact-counter" id="fact-counter-badge">Fact #1</span>
+          </div>
+        </div>
+
+        <div class="generator-actions">
+          <button id="generate-fact-btn" class="btn-fire">
+            <span class="btn-icon-spin">⚙️</span> HIT THE GAS (NEXT FACT)
+          </button>
+          <button id="copy-fact-btn" class="btn-secondary" title="Copy fact to clipboard">
+            📋 Copy Fact
+          </button>
+        </div>
+      </div>
+
+      <!-- Curated Fact Cards Showcase Grid -->
+      <div class="facts-grid">
+        <!-- Fact 1 -->
+        <article class="fact-card">
+          <div class="fact-icon-wrapper">
+            <span class="fact-icon">💧</span>
+          </div>
+          <div class="fact-content">
+            <span class="fact-badge">HUMAN ENDURANCE</span>
+            <h3>Drivers Sweat Off 4 Kilograms</h3>
+            <p>
+              Cockpit temperatures reach a scorching <strong>50°C (122°F)</strong>. In races like Singapore or Qatar, drivers lose between <strong>3 to 4 kg (up to 9 lbs)</strong> of body fluid in sweat during a single 2-hour grand prix.
+            </p>
+          </div>
+        </article>
+
+        <!-- Fact 2 -->
+        <article class="fact-card">
+          <div class="fact-icon-wrapper">
+            <span class="fact-icon">⏱️</span>
+          </div>
+          <div class="fact-content">
+            <span class="fact-badge">BLINK & YOU MISS IT</span>
+            <h3>The 1.80-Second Pit Stop</h3>
+            <p>
+              At the 2023 Qatar GP, the McLaren pit crew swapped all 4 tires on Lando Norris' car in a staggering <strong>1.80 seconds</strong>! That's faster than the average human eye blink (0.3s) times six!
+            </p>
+          </div>
+        </article>
+
+        <!-- Fact 3 -->
+        <article class="fact-card">
+          <div class="fact-icon-wrapper">
+            <span class="fact-icon">🔥</span>
+          </div>
+          <div class="fact-content">
+            <span class="fact-badge">EXTREME HEAT</span>
+            <h3>Brakes Hotter Than Molten Lava</h3>
+            <p>
+              Carbon-fiber brake discs heat from 200°C up to <strong>1,000°C (1,832°F)</strong> in less than a second when braking into chicanes, glowing bright cherry red through the wheel rims!
+            </p>
+          </div>
+        </article>
+
+        <!-- Fact 4 -->
+        <article class="fact-card">
+          <div class="fact-icon-wrapper">
+            <span class="fact-icon">🎮</span>
+          </div>
+          <div class="fact-content">
+            <span class="fact-badge">HIGH-TECH HARDWARE</span>
+            <h3>A $50,000 Steering Wheel</h3>
+            <p>
+              An F1 steering wheel isn't just a wheel—it is an ultra-light carbon computer with over <strong>25 buttons, dials, switches</strong>, and an OLED telemetry screen costing more than a brand-new sports sedan!
+            </p>
+          </div>
+        </article>
+
+        <!-- Fact 5 -->
+        <article class="fact-card">
+          <div class="fact-icon-wrapper">
+            <span class="fact-icon">🚀</span>
+          </div>
+          <div class="fact-content">
+            <span class="fact-badge">HEAVY G-FORCES</span>
+            <h3>Heavier Than Fighter Jet Turns</h3>
+            <p>
+              Under extreme braking into corners, drivers experience up to <strong>6G of deceleration</strong>. That means their 8 kg helmet and head effectively feel like they weigh <strong>48 kg (105 lbs)</strong> against their neck!
+            </p>
+          </div>
+        </article>
+
+        <!-- Fact 6 -->
+        <article class="fact-card">
+          <div class="fact-icon-wrapper">
+            <span class="fact-icon">🌍</span>
+          </div>
+          <div class="fact-content">
+            <span class="fact-badge">GLOBAL CIRCUS</span>
+            <h3>Circumnavigating the Globe</h3>
+            <p>
+              Each team air-freights over <strong>50 metric tons</strong> of equipment, two cars, spare chassis, and spare parts across 24 countries, clocking over <strong>130,000 km</strong> of flight per season.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Flip-Cards: "True or False / Did You Know?" -->
+      <div class="interactive-trivia-section">
+        <div class="section-subheading">
+          <h3>🏎️ Interactive Mythbusters: Click to Flip!</h3>
+          <p>Click any card to flip it and reveal the shocking secret behind the myth.</p>
+        </div>
+
+        <div class="flip-cards-container">
+          <!-- Flip Card 1 -->
+          <div class="flip-card" tabindex="0" role="button" aria-label="Flip card: Can F1 cars drive upside down?">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-hint">👆 TAP TO FLIP</span>
+                <span class="flip-icon">🙃</span>
+                <h4>Can an F1 car actually drive upside down?</h4>
+                <p>Is the famous tunnel ceiling claim real physics or pure movie fiction?</p>
+              </div>
+              <div class="flip-card-back">
+                <span class="flip-tag verified">VERIFIED BY PHYSICS ✅</span>
+                <h4>YES, Absolutely!</h4>
+                <p>An F1 car weighs approx 798 kg, but at 240 km/h (150 mph) it produces over 1,500 kg of aerodynamic downforce. That's nearly double its own weight pushing it against the road—or ceiling!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 2 -->
+          <div class="flip-card" tabindex="0" role="button" aria-label="Flip card: Do F1 engines start with a key?">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-hint">👆 TAP TO FLIP</span>
+                <span class="flip-icon">🔑</span>
+                <h4>Do Formula 1 cars have an ignition key?</h4>
+                <p>How does a driver start a multimillion-dollar 1000hp hybrid engine?</p>
+              </div>
+              <div class="flip-card-back">
+                <span class="flip-tag verified">NO KEY AT ALL ❌</span>
+                <h4>External Starter Required!</h4>
+                <p>F1 engines don't have onboard starter motors or keys to save weight. Mechanics must insert an external handheld high-torque starter shaft directly into the gearbox at the rear of the car!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 3 -->
+          <div class="flip-card" tabindex="0" role="button" aria-label="Flip card: Are cold F1 engines completely seized solid?">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-hint">👆 TAP TO FLIP</span>
+                <span class="flip-icon">❄️</span>
+                <h4>Are F1 engines seized when cold?</h4>
+                <p>Can you start an F1 engine straight from the garage at room temperature?</p>
+              </div>
+              <div class="flip-card-back">
+                <span class="flip-tag verified">TRUE FACT ⚙️</span>
+                <h4>Seized Solid Until Pre-Heated!</h4>
+                <p>Piston and cylinder tolerances are so tight that when cold, metal contraction literally locks the engine solid. Teams pump hot oil and water at 80°C through the engine block for hours before it can turn!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 4 -->
+          <div class="flip-card" tabindex="0" role="button" aria-label="Flip card: Do drivers drink water during the race?">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="flip-hint">👆 TAP TO FLIP</span>
+                <span class="flip-icon">🥤</span>
+                <h4>What happens if a driver gets thirsty?</h4>
+                <p>How do they drink when strapped into a cockpit at 300 km/h?</p>
+              </div>
+              <div class="flip-card-back">
+                <span class="flip-tag verified">HOT TEA ON DEMAND 🫖</span>
+                <h4>Drink Button on Steering Wheel!</h4>
+                <p>Drivers have a 1.5-liter fluid bag connected to an electric pump. Pressing the "DRINK" button squirts electrolyte fluid into their helmet. However, near the engine, the fluid often turns lukewarm or tea-hot by lap 30!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Interactive F1 Quiz -->
+      <div id="trivia-quiz" class="quiz-container">
+        <div class="quiz-header">
+          <span class="quiz-badge">🏁 PITSTOP CHALLENGE</span>
+          <h3>Test Your Formula 1 Knowledge</h3>
+          <p>Answer 3 quick questions to see if you have what it takes for the paddock!</p>
+        </div>
+
+        <div id="quiz-body" class="quiz-content">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Driver Detail Modal -->
+  <div id="driver-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-driver-name">
+      <button id="modal-close-btn" class="modal-close" aria-label="Close driver profile">✕</button>
+      <div id="modal-driver-details">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-message" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="brand-text">
+          <span class="brand-f1">APEX <span class="highlight">F1</span></span>
+          <p class="footer-tagline">Formula 1 Driver Standings, Telemetry & Paddock Trivia</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#podium">Podium</a>
+        <a href="#standings">Standings</a>
+        <a href="#calendar">2026 Calendar</a>
+        <a href="#fast-facts">Facts Archive</a>
+        <a href="#trivia-quiz">Quiz</a>
+        <button id="back-to-top" class="btn-top" title="Back to top">↑ Top</button>
+      </div>
+    </div>
+    <div class="footer-provenance">
+      <p>
+        <strong>Official Data Attribution:</strong> All driver championship standings, point tallies, nationality classifications, race wins, and team constructor profiles featured on this website are collected from the official Formula 1 portal at <a href="https://www.formula1.com" target="_blank" rel="noopener noreferrer" style="color:var(--f1-red); font-weight:700;">formula1.com</a>. This site is created for educational and entertainment purposes for racing enthusiasts. Formula 1, F1, FORMULA ONE, and related marks are registered trademarks of Formula One Licensing B.V.
+      </p>
+    </div>
+    <div class="footer-bottom">
+      <p>© Formula 1 Data Reference • Collected from <a href="https://www.formula1.com/en/results.html/drivers.html" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary); text-decoration:underline;">formula1.com/en/results.html</a> • Real-Time Dynamic Driver Age Calculation</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
